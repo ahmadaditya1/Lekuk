@@ -7,64 +7,100 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-tab="home">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 6h2v12H7zM10.5 12 19 6v12z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M15 6h2v12h-2zM13.5 12 5 18V6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.7z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5zM19 15c.2 2 1.2 3 3 3.2-1.8.2-2.8 1.2-3 3.3-.2-2.1-1.2-3.1-3-3.3 1.8-.2 2.8-1.2 3-3.2z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M17.8 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h5.5L10 21.5l8-11h-5.5z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0zM12 16v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 6v12l8.5-6zM16 6h2.5v12H16z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7L18 7.5V21h-11.5zM13 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5V3.5h5v1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </svg>
+
   <div id="notch" data-mode="idle">
     <span class="ear left"></span><span class="ear right"></span>
     <div class="clip">
 
-      <!-- collapsed: live activity -->
-      <div class="mini">
-        <img id="mini-art" class="mini-art" alt="">
+      <!-- collapsed pill: one activity at a time -->
+      <div id="mini" class="mini" data-lead="none">
+        <span class="lead">
+          <img id="mini-art" class="mini-art" alt="">
+          <svg class="lead-ico ico-ai"><use href="#i-spark"/></svg>
+          <svg class="lead-ico ico-timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="ring-bg"/><circle id="mini-ring" cx="12" cy="12" r="9" class="ring"/></svg>
+          <svg id="ico-vol" class="lead-ico ico-vol"><use href="#i-speaker"/></svg>
+          <svg class="lead-ico ico-charge"><use href="#i-bolt"/></svg>
+          <svg class="lead-ico ico-plug"><use href="#i-plug"/></svg>
+          <svg class="lead-ico ico-done"><use href="#i-check"/></svg>
+        </span>
         <span id="mini-text" class="mini-text"></span>
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="hud-bar"><span id="hud-fill"></span></span>
+        <span class="trail">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="mini-trail" class="trail-text"></span>
+        </span>
       </div>
 
       <!-- expanded -->
       <div class="panel">
         <header class="bar">
-          <nav class="tabs">
+          <nav class="tabs" id="tabs">
             <button class="tab" data-tab="home">Beranda</button>
+            <button class="tab" data-tab="focus">Fokus</button>
+            <button class="tab" data-tab="ai">AI <span id="ai-dot" class="live-dot" hidden></span></button>
+            <button class="tab" data-tab="clip">Klip</button>
             <button class="tab" data-tab="shelf">Rak <span id="shelf-count" class="count"></span></button>
+            <button class="tab" data-tab="audio">Audio</button>
           </nav>
           <div class="status">
             <span id="batt" class="batt"><span class="batt-body"><span id="batt-fill"></span></span><span id="batt-pct"></span></span>
             <span id="clock" class="clock"></span>
+            <button id="btn-settings" class="icon-btn" aria-label="Pengaturan"><svg><use href="#i-gear"/></svg></button>
           </div>
         </header>
 
+        <!-- Beranda -->
         <section class="view view-home">
           <div class="card media">
             <div id="media" class="media-on" hidden>
               <div class="art-wrap"><img id="art" class="art" alt=""></div>
               <div class="info">
-                <div id="source" class="source"></div>
+                <button id="source" class="source" title="Pilih sumber musik"></button>
                 <div id="title" class="title"></div>
                 <div id="artist" class="artist"></div>
+                <div id="lyric" class="lyric"></div>
                 <div id="progress" class="progress">
                   <span id="t-cur">0:00</span>
                   <span class="track"><span id="bar-fill"></span></span>
                   <span id="t-dur">0:00</span>
                 </div>
                 <div class="controls">
-                  <button class="ctl" data-cmd="prev" aria-label="Sebelumnya">
-                    <svg viewBox="0 0 24 24"><path d="M7 6h2v12H7zM10.5 12 19 6v12z"/></svg>
-                  </button>
+                  <button class="ctl" data-cmd="prev" aria-label="Sebelumnya"><svg><use href="#i-prev"/></svg></button>
                   <button class="ctl play" data-cmd="toggle" aria-label="Putar/Jeda">
-                    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
-                    <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                    <svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg>
                   </button>
-                  <button class="ctl" data-cmd="next" aria-label="Berikutnya">
-                    <svg viewBox="0 0 24 24"><path d="M15 6h2v12h-2zM13.5 12 5 18V6z"/></svg>
-                  </button>
+                  <button class="ctl" data-cmd="next" aria-label="Berikutnya"><svg><use href="#i-next"/></svg></button>
                 </div>
               </div>
             </div>
-            <div id="media-empty" class="media-empty">
-              <svg viewBox="0 0 24 24"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.7z"/></svg>
+            <div id="media-empty" class="empty">
+              <svg><use href="#i-note"/></svg>
               <span>Belum ada yang diputar</span>
               <small>Putar lagu di Spotify, YouTube, atau aplikasi lain</small>
             </div>
           </div>
-
           <div class="card cal">
             <div class="cal-head">
               <span id="cal-day" class="cal-day"></span>
@@ -74,19 +110,105 @@
           </div>
         </section>
 
+        <!-- Fokus -->
+        <section class="view view-focus">
+          <div class="card pomo">
+            <div class="pomo-main">
+              <span id="pomo-phase" class="pomo-phase">Fokus</span>
+              <span id="pomo-time" class="pomo-time">25:00</span>
+              <span class="track pomo-track"><span id="pomo-fill"></span></span>
+            </div>
+            <div class="pomo-ctl">
+              <button class="ctl" id="pomo-reset" aria-label="Ulang"><svg><use href="#i-reset"/></svg></button>
+              <button class="ctl play big" id="pomo-toggle" aria-label="Mulai/Jeda">
+                <svg class="p-play"><use href="#i-play"/></svg><svg class="p-pause"><use href="#i-pause"/></svg>
+              </button>
+              <button class="ctl" id="pomo-skip" aria-label="Lewati"><svg><use href="#i-skip"/></svg></button>
+            </div>
+          </div>
+          <div class="card pomo-side">
+            <span class="label">Durasi</span>
+            <div class="presets" id="presets">
+              <button data-f="25" data-b="5">25 / 5</button>
+              <button data-f="50" data-b="10">50 / 10</button>
+              <button data-f="15" data-b="3">15 / 3</button>
+            </div>
+            <div class="rounds"><b id="pomo-rounds">0</b> sesi fokus hari ini</div>
+          </div>
+        </section>
+
+        <!-- AI -->
+        <section class="view view-ai">
+          <div class="card agent" id="card-claude">
+            <div class="agent-head"><span class="agent-name claude">Claude Code</span><span id="claude-state" class="chip"></span></div>
+            <div id="claude-list" class="agent-list"></div>
+            <div id="claude-usage" class="agent-foot"></div>
+          </div>
+          <div class="card agent" id="card-codex">
+            <div class="agent-head"><span class="agent-name">Codex</span><span id="codex-state" class="chip"></span></div>
+            <div id="codex-list" class="agent-list"></div>
+            <div id="codex-usage" class="agent-foot"></div>
+          </div>
+        </section>
+
+        <!-- Klip -->
+        <section class="view view-clip">
+          <div class="card fill">
+            <div id="clip-list" class="hlist"></div>
+            <div id="clip-empty" class="empty overlay">
+              <svg><use href="#i-clip"/></svg>
+              <span id="clip-empty-title">Riwayat clipboard kosong</span>
+              <small id="clip-empty-sub">Sama dengan daftar Win+V. Klik item untuk menyalinnya lagi.</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rak -->
         <section class="view view-shelf">
-          <div id="drop" class="drop">
-            <div id="shelf-list" class="shelf-list"></div>
-            <div id="shelf-empty" class="shelf-empty">
-              <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div id="drop" class="card fill drop">
+            <div id="shelf-list" class="hlist"></div>
+            <div id="shelf-empty" class="empty overlay">
+              <svg><use href="#i-drop"/></svg>
               <span>Seret file ke sini</span>
               <small>Simpan sementara, lalu seret keluar ke aplikasi mana pun</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Audio -->
+        <section class="view view-audio">
+          <div class="card audio">
+            <div class="vol-row">
+              <button id="mute" class="icon-btn" aria-label="Bisukan"><svg id="mute-ico"><use href="#i-speaker"/></svg></button>
+              <input id="vol" type="range" min="0" max="100" step="1" value="50" aria-label="Volume">
+              <span id="vol-pct" class="vol-pct">50</span>
+            </div>
+            <div class="dev-cols">
+              <div><span class="label"><svg><use href="#i-speaker"/></svg>Output</span><div id="dev-out" class="dev-list"></div></div>
+              <div><span class="label"><svg><use href="#i-mic"/></svg>Input</span><div id="dev-in" class="dev-list"></div></div>
             </div>
           </div>
         </section>
       </div>
     </div>
   </div>
+
+  <!-- lit rim that follows the cursor along the notch outline -->
+  <svg id="rim" aria-hidden="true">
+    <defs>
+      <radialGradient id="rim-grad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
+        <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+        <stop offset="0.4" stop-color="#fff" stop-opacity="0.4"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="rim-blur" x="-10%" y="-60%" width="120%" height="220%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+    </defs>
+    <path id="rim-glow" fill="none" stroke="url(#rim-grad)" stroke-width="5" filter="url(#rim-blur)"/>
+    <path id="rim-line" fill="none" stroke="url(#rim-grad)" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+
   <script src="renderer.js"></script>
 </body>
 </html>

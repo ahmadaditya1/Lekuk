@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+  <title>Pengaturan Lekuk</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pengaturan</h1>
+      <p>Perubahan langsung berlaku di notch.</p>
+    </header>
+
+    <section>
+      <h2>Umum</h2>
+      <div class="row"><label for="openAtLogin">Jalankan saat Windows mulai</label><input type="checkbox" class="switch" id="openAtLogin"></div>
+      <div class="row"><label for="display">Tampil di layar</label><select id="display"></select></div>
+      <div class="row">
+        <label for="offset">Posisi horizontal <small id="offset-val"></small></label>
+        <div class="inline"><input type="range" id="offset" min="-600" max="600" step="10"><button id="offset-center" class="ghost">Tengah</button></div>
+      </div>
+      <div class="row">
+        <label for="scale">Ukuran notch</label>
+        <select id="scale">
+          <option value="0.9">Kecil</option>
+          <option value="1">Sedang</option>
+          <option value="1.1">Besar</option>
+          <option value="1.25">Sangat besar</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="hideFullscreen">Sembunyikan saat ada aplikasi layar penuh<small>Game, video layar penuh, presentasi</small></label>
+        <input type="checkbox" class="switch" id="hideFullscreen">
+      </div>
+    </section>
+
+    <section>
+      <h2>Yang tampil di notch</h2>
+      <div class="row">
+        <label for="pill">Tampilkan saat notch tertutup<small>Bisa juga lewat klik kanan pada notch</small></label>
+        <select id="pill">
+          <option value="auto">Otomatis (ikut prioritas)</option>
+          <option value="media">Selalu musik / media</option>
+          <option value="ai">Selalu AI yang sedang bekerja</option>
+          <option value="timer">Selalu Pomodoro</option>
+        </select>
+      </div>
+      <div class="row top">
+        <label>Prioritas otomatis<small>Kalau beberapa aktif bersamaan, yang paling atas yang tampil</small></label>
+        <ol id="priority" class="order"></ol>
+      </div>
+      <div class="row top">
+        <label>Warna garis lekuk</label>
+        <div id="rimColor" class="swatches"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Musik</h2>
+      <div class="row"><label for="lyrics">Lirik tersinkron<small>Dari LRCLIB: judul dan artis lagu dikirim untuk mencari lirik</small></label><input type="checkbox" class="switch" id="lyrics"></div>
+      <div class="row"><label for="lyricsInPill">Tampilkan baris lirik di notch tertutup</label><input type="checkbox" class="switch" id="lyricsInPill"></div>
+    </section>
+
+    <section>
+      <h2>Pop-up</h2>
+      <div class="row"><label for="hudVolume">Volume berubah</label><input type="checkbox" class="switch" id="hudVolume"></div>
+      <div class="row"><label for="hudCharge">Pengisi daya dicolok / dilepas</label><input type="checkbox" class="switch" id="hudCharge"></div>
+    </section>
+
+    <section>
+      <h2>Tab</h2>
+      <div class="row"><label for="tab-focus">Fokus (Pomodoro)</label><input type="checkbox" class="switch" id="tab-focus"></div>
+      <div class="row"><label for="tab-ai">AI</label><input type="checkbox" class="switch" id="tab-ai"></div>
+      <div class="row"><label for="tab-clip">Klip (riwayat Win+V)</label><input type="checkbox" class="switch" id="tab-clip"></div>
+      <div class="row"><label for="tab-shelf">Rak file</label><input type="checkbox" class="switch" id="tab-shelf"></div>
+      <div class="row"><label for="tab-audio">Audio</label><input type="checkbox" class="switch" id="tab-audio"></div>
+    </section>
+
+    <section>
+      <h2>Pomodoro</h2>
+      <div class="row"><label for="focusMin">Durasi fokus</label><div class="inline"><input type="number" id="focusMin" min="1" max="180"><span>menit</span></div></div>
+      <div class="row"><label for="breakMin">Durasi istirahat</label><div class="inline"><input type="number" id="breakMin" min="1" max="60"><span>menit</span></div></div>
+      <div class="row"><label for="sound">Bunyi saat selesai</label><input type="checkbox" class="switch" id="sound"></div>
+    </section>
+
+    <section>
+      <h2>AI</h2>
+      <div class="row"><label for="claude">Claude Code</label><input type="checkbox" class="switch" id="claude"></div>
+      <div class="row"><label for="codex">Codex</label><input type="checkbox" class="switch" id="codex"></div>
+      <p class="note">
+        Lekuk hanya membaca file yang sudah ditulis kedua aplikasi itu di komputermu. Tidak ada yang dikirim ke internet
+        dan token login tidak disentuh. Claude Code: status sesi dan jumlah token dari folder <code>.claude</code>
+        (persentase batas paket tidak disimpan lokal oleh Claude Code). Codex: status tugas dan persentase batas
+        5 jam serta mingguan dari folder <code>.codex</code>.
+      </p>
+    </section>
+
+    <footer><button id="reset" class="ghost danger">Kembalikan ke bawaan</button></footer>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>
