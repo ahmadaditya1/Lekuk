@@ -248,9 +248,12 @@ api.onMedia((m) => {
   el.media.hidden = !has;
   el.mediaEmpty.hidden = has;
   if (has) {
+    const app = m.appName || prettyApp(m.app);
     setText(el.title, m.title);
-    setText(el.artist, m.artist || '');
-    setText(el.source, prettyApp(m.app));
+    // no artist (videos, browser tabs): say where it plays instead of leaving a gap
+    setText(el.artist, m.artist || `Diputar di ${app}`);
+    el.artist.classList.toggle('from', !m.artist);
+    setText(el.source, app);
   }
   // a new song: briefly announce it, unless something else owns the pill
   const kindNow = currentKind();
@@ -261,13 +264,37 @@ api.onMedia((m) => {
   layout();
 });
 
+// Cover art when the source sends one, otherwise the app's own icon.
+const artWrap = $('#art-wrap');
+const phIcon = $('#art-ph-icon');
+let cover = '';
+let appIcon = '';
+
+function renderArt() {
+  artWrap.dataset.ph = !cover;
+  if (cover) el.art.src = cover;
+  else el.art.removeAttribute('src');
+  appIcon ? (phIcon.src = appIcon) : phIcon.removeAttribute('src');
+  const mini = cover || appIcon;
+  mini ? (el.miniArt.src = mini) : el.miniArt.removeAttribute('src');
+  el.miniArt.classList.toggle('icon', !cover && !!appIcon);
+  if (!cover && !appIcon) document.documentElement.style.setProperty('--accent', '#f2f2f7');
+}
+
 api.onArt((a) => {
-  const src = a.data ? 'data:image/png;base64,' + a.data : '';
-  for (const img of [el.art, el.miniArt]) src ? (img.src = src) : img.removeAttribute('src');
-  if (!src) document.documentElement.style.setProperty('--accent', '#f2f2f7');
+  cover = a.data ? 'data:image/png;base64,' + a.data : '';
+  renderArt();
+});
+api.onAppIcon((a) => {
+  appIcon = a.data ? 'data:image/png;base64,' + a.data : '';
+  renderArt();
 });
 
-el.art.addEventListener('load', () => document.documentElement.style.setProperty('--accent', accentFrom(el.art)));
+const setAccentFrom = (img) => document.documentElement.style.setProperty('--accent', accentFrom(img));
+el.art.addEventListener('load', () => setAccentFrom(el.art));
+phIcon.addEventListener('load', () => {
+  if (!cover) setAccentFrom(phIcon);
+});
 
 // Most vivid colour of the cover, lifted a bit so it reads on black.
 function accentFrom(img) {
@@ -918,6 +945,7 @@ function mockApi() {
     onCursor: on('cursor'),
     onMedia: on('media'),
     onArt: on('art'),
+    onAppIcon: on('appicon'),
     onLyrics: on('lyrics'),
     onVolume: on('volume'),
     onDevices: on('devices'),

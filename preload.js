@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('lekuk', {
   onCursor: on('cursor'),
   onMedia: on('media'),
   onArt: on('art'),
+  onAppIcon: on('appicon'),
   onLyrics: on('lyrics'),
   onVolume: on('volume'),
   onDevices: on('devices'),

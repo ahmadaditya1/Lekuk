@@ -51,5 +51,6 @@ npm start
 | `preload.js` | Jembatan IPC (`window.lekuk`) |
 | `index.html`, `style.css`, `renderer.js` | Tampilan dan animasi notch |
 | `settings.html`, `settings.css`, `settings.js` | Jendela pengaturan |
+| `assets/logo.svg`, `assets/tray.svg` | Logo aplikasi dan ikon tray. Ubah SVG-nya lalu jalankan `npm run icons` untuk membuat ulang PNG |
 
 Membuka `index.html` di browser biasa menampilkan mode pratinjau dengan data contoh (`?open=1&tab=ai`, `&busy=1`).

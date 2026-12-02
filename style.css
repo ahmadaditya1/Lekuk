@@ -293,6 +293,27 @@ body[data-tab="audio"] .view-audio { display: block; }
   object-fit: cover;
   background: linear-gradient(135deg, #3a3a40, #1c1c20);
 }
+/* no cover from the source: a tile tinted by the app icon, with the icon on it */
+.art-ph {
+  display: none;
+  width: 122px;
+  height: 122px;
+  border-radius: 14px;
+  place-items: center;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%),
+    linear-gradient(160deg, #26262b, #141416);
+}
+.art-ph img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)); }
+.art-ph img:not([src]) { display: none; }
+.art-ph-note { width: 40px; height: 40px; color: var(--fg-3); }
+.art-ph img[src] + .art-ph-note { display: none; }
+.art-wrap[data-ph="true"] .art { display: none; }
+.art-wrap[data-ph="true"] .art-ph { display: grid; }
+.mini-art.icon { object-fit: contain; background: none; border-radius: 4px; }
+.artist.from { color: var(--fg-3); }
+
 .art-wrap::after {
   content: "";
   position: absolute;

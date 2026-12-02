@@ -304,7 +304,7 @@ ipcMain.on('menu:notch', () => {
       click: () => setSetting('mediaSource', 'auto'),
     },
     ...sessions.map((s) => ({
-      label: `${appLabel(s.app)}${s.title ? ' · ' + s.title.slice(0, 40) : ''}${s.playing ? '  ▶' : ''}`,
+      label: `${s.name || appLabel(s.app)}${s.title ? ' · ' + s.title.slice(0, 40) : ''}${s.playing ? '  ▶' : ''}`,
       type: 'radio',
       checked: settings.mediaSource === s.app,
       click: () => setSetting('mediaSource', s.app),
@@ -384,26 +384,20 @@ function openSettings() {
     title: 'Pengaturan Lekuk',
     backgroundColor: '#111113',
     autoHideMenuBar: true,
-    icon: pillIcon(32),
+    icon: appIcon(),
     webPreferences: { preload: path.join(__dirname, 'preload.js') },
   });
   settingsWin.loadFile('settings.html');
   settingsWin.on('closed', () => (settingsWin = null));
 }
 
+// ---------- icons (drawn in assets/*.svg, rendered with `npm run icons`) ----------
+const asset = (name) => path.join(__dirname, 'assets', name);
+const appIcon = () => nativeImage.createFromPath(asset('icon.png'));
+// tray.png has a tray@2x.png sibling that Electron picks up on high-DPI screens
+const trayIcon = () => nativeImage.createFromPath(asset('tray.png'));
+
 // ---------- tray ----------
-function pillIcon(size) {
-  const px = Buffer.alloc(size * size * 4);
-  const r = size / 2;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const inPill =
-        y >= size * 0.3 && y < size * 0.7 && Math.hypot(Math.max(0, Math.abs(x + 0.5 - r) - size * 0.22), y + 0.5 - r) <= size * 0.2;
-      if (inPill) px.fill(255, (y * size + x) * 4, (y * size + x) * 4 + 4);
-    }
-  }
-  return nativeImage.createFromBitmap(px, { width: size, height: size });
-}
 
 function trayMenu() {
   return Menu.buildFromTemplate([
@@ -422,7 +416,7 @@ function trayMenu() {
 }
 
 function buildTray() {
-  tray = new Tray(pillIcon(16));
+  tray = new Tray(trayIcon());
   tray.setToolTip('Lekuk');
   tray.setContextMenu(trayMenu());
   tray.on('double-click', openSettings);
@@ -430,7 +424,7 @@ function buildTray() {
 
 app.whenReady().then(() => {
   if (!primaryInstance) return; // a second launch only asks the running one to open settings
-  fallbackIcon = pillIcon(32);
+  fallbackIcon = appIcon().resize({ width: 32, height: 32 });
   loadSettings();
   loadShelf();
   createWindow();

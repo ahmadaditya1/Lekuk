@@ -5,7 +5,8 @@
   "main": "main.js",
   "private": true,
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "icons": "electron scripts/render-icons.js"
   },
   "devDependencies": {
     "electron": "^45.6.0"

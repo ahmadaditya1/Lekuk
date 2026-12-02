@@ -7,9 +7,12 @@
 $ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-Add-Type -Language CSharp -TypeDefinition @'
+Add-Type -Language CSharp -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System;
+using System.IO;
 using System.Text;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 
 namespace Lekuk {
@@ -177,6 +180,73 @@ namespace Lekuk {
       return s == 2 || s == 3 || s == 4;
     }
   }
+
+  // Name and icon of the app behind a media session, looked up in the Start menu's
+  // app list (shell:AppsFolder) by its AppUserModelID. Works for desktop apps,
+  // Store apps and browsers alike.
+  [ComImport, Guid("43826d1e-e718-42ee-bc55-a1e261c37bfe"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+  public interface IShellItem {
+    int BindToHandler(IntPtr pbc, ref Guid bhid, ref Guid riid, out IntPtr ppv);
+    int GetParent(out IShellItem parent);
+    int GetDisplayName(uint sigdn, [MarshalAs(UnmanagedType.LPWStr)] out string name);
+  }
+
+  [StructLayout(LayoutKind.Sequential)]
+  public struct SIZE { public int cx; public int cy; }
+
+  [ComImport, Guid("bcc18b79-ba16-442f-80c4-8a59c30c463b"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+  public interface IShellItemImageFactory {
+    int GetImage(SIZE size, int flags, out IntPtr hbm);
+  }
+
+  public static class AppInfo {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    static extern int SHCreateItemFromParsingName(string path, IntPtr pbc, ref Guid riid, [MarshalAs(UnmanagedType.Interface)] out IShellItem item);
+    [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr h);
+
+    static IShellItem Item(string aumid) {
+      Guid iid = typeof(IShellItem).GUID;
+      IShellItem it;
+      if (SHCreateItemFromParsingName("shell:AppsFolder\\" + aumid, IntPtr.Zero, ref iid, out it) != 0) return null;
+      return it;
+    }
+
+    public static string Name(string aumid) {
+      try {
+        var it = Item(aumid);
+        if (it == null) return null;
+        string n;
+        it.GetDisplayName(0, out n);
+        return n;
+      } catch { return null; }
+    }
+
+    // base64 PNG with transparency, or null
+    public static string IconPng(string aumid, int size) {
+      IntPtr h = IntPtr.Zero;
+      try {
+        var it = Item(aumid);
+        if (it == null) return null;
+        var f = (IShellItemImageFactory)it;
+        // BIGGERSIZEOK | ICONONLY
+        if (f.GetImage(new SIZE { cx = size, cy = size }, 0x1 | 0x4, out h) != 0) return null;
+        using (var src = Image.FromHbitmap(h)) {
+          var rect = new Rectangle(0, 0, src.Width, src.Height);
+          var data = src.LockBits(rect, ImageLockMode.ReadOnly, src.PixelFormat);
+          try {
+            // FromHbitmap drops alpha; read the same pixels back as ARGB to keep it
+            using (var view = new Bitmap(data.Width, data.Height, data.Stride, PixelFormat.Format32bppArgb, data.Scan0))
+            using (var copy = new Bitmap(view))
+            using (var ms = new MemoryStream()) {
+              copy.Save(ms, ImageFormat.Png);
+              return Convert.ToBase64String(ms.ToArray());
+            }
+          } finally { src.UnlockBits(data); }
+        }
+      } catch { return null; }
+      finally { if (h != IntPtr.Zero) DeleteObject(h); }
+    }
+  }
 }
 '@
 
@@ -207,6 +277,14 @@ $propsType = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMed
 
 $source = 'auto'
 $clipItems = @()
+$appNames = @{}
+$lastIconApp = $null
+
+function Get-AppName([string]$id) {
+    if (-not $id) { return $null }
+    if (-not $appNames.ContainsKey($id)) { $appNames[$id] = [Lekuk.AppInfo]::Name($id) }
+    $appNames[$id]
+}
 
 function Get-Session {
     if ($source -ne 'auto') {
@@ -305,6 +383,7 @@ while ($true) {
             $xp = Await ($x.TryGetMediaPropertiesAsync()) $propsType
             $sessions += [ordered]@{
                 app     = $x.SourceAppUserModelId
+                name    = Get-AppName $x.SourceAppUserModelId
                 title   = $xp.Title
                 playing = $x.GetPlaybackInfo().PlaybackStatus.ToString() -eq 'Playing'
             }
@@ -337,6 +416,7 @@ while ($true) {
                 artist   = $p.Artist
                 album    = $p.AlbumTitle
                 app      = $s.SourceAppUserModelId
+                appName  = Get-AppName $s.SourceAppUserModelId
                 playing  = $playing
                 pos      = [math]::Round($pos, 1)
                 dur      = [math]::Round($tl.EndTime.TotalSeconds, 1)
@@ -351,6 +431,13 @@ while ($true) {
         $json = $info | ConvertTo-Json -Compress -Depth 5
         if ($json -ne $lastMedia) { $lastMedia = $json; Out-Raw $json }
         if ($null -ne $art) { Out-Json ([ordered]@{ type = 'art'; data = $art }) }
+        # the source app's icon, sent once per app change (used when there is no cover)
+        $appId = if ($s) { $s.SourceAppUserModelId } else { $null }
+        if ($appId -ne $lastIconApp) {
+            $lastIconApp = $appId
+            $icon = if ($appId) { [Lekuk.AppInfo]::IconPng($appId, 96) } else { $null }
+            Out-Json ([ordered]@{ type = 'appicon'; app = $appId; data = $icon })
+        }
     }
     $tick--
 
