@@ -1,0 +1,13 @@
+{
+  "name": "lekuk",
+  "version": "0.1.0",
+  "description": "Dynamic notch untuk Windows: media, kalender, baterai, dan rak file.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}

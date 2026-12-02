@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'">
+  <title>Lekuk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tab="home">
+  <div id="notch" data-mode="idle">
+    <span class="ear left"></span><span class="ear right"></span>
+    <div class="clip">
+
+      <!-- collapsed: live activity -->
+      <div class="mini">
+        <img id="mini-art" class="mini-art" alt="">
+        <span id="mini-text" class="mini-text"></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <!-- expanded -->
+      <div class="panel">
+        <header class="bar">
+          <nav class="tabs">
+            <button class="tab" data-tab="home">Beranda</button>
+            <button class="tab" data-tab="shelf">Rak <span id="shelf-count" class="count"></span></button>
+          </nav>
+          <div class="status">
+            <span id="batt" class="batt"><span class="batt-body"><span id="batt-fill"></span></span><span id="batt-pct"></span></span>
+            <span id="clock" class="clock"></span>
+          </div>
+        </header>
+
+        <section class="view view-home">
+          <div class="card media">
+            <div id="media" class="media-on" hidden>
+              <div class="art-wrap"><img id="art" class="art" alt=""></div>
+              <div class="info">
+                <div id="source" class="source"></div>
+                <div id="title" class="title"></div>
+                <div id="artist" class="artist"></div>
+                <div id="progress" class="progress">
+                  <span id="t-cur">0:00</span>
+                  <span class="track"><span id="bar-fill"></span></span>
+                  <span id="t-dur">0:00</span>
+                </div>
+                <div class="controls">
+                  <button class="ctl" data-cmd="prev" aria-label="Sebelumnya">
+                    <svg viewBox="0 0 24 24"><path d="M7 6h2v12H7zM10.5 12 19 6v12z"/></svg>
+                  </button>
+                  <button class="ctl play" data-cmd="toggle" aria-label="Putar/Jeda">
+                    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                  </button>
+                  <button class="ctl" data-cmd="next" aria-label="Berikutnya">
+                    <svg viewBox="0 0 24 24"><path d="M15 6h2v12h-2zM13.5 12 5 18V6z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="media-empty" class="media-empty">
+              <svg viewBox="0 0 24 24"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.7z"/></svg>
+              <span>Belum ada yang diputar</span>
+              <small>Putar lagu di Spotify, YouTube, atau aplikasi lain</small>
+            </div>
+          </div>
+
+          <div class="card cal">
+            <div class="cal-head">
+              <span id="cal-day" class="cal-day"></span>
+              <span id="cal-date" class="cal-date"></span>
+            </div>
+            <div id="week" class="week"></div>
+          </div>
+        </section>
+
+        <section class="view view-shelf">
+          <div id="drop" class="drop">
+            <div id="shelf-list" class="shelf-list"></div>
+            <div id="shelf-empty" class="shelf-empty">
+              <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Seret file ke sini</span>
+              <small>Simpan sementara, lalu seret keluar ke aplikasi mana pun</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
