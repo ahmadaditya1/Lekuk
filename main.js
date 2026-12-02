@@ -148,7 +148,7 @@ function applyVisibility() {
 // Mouse passes through the transparent area. The cursor is polled (this keeps
 // working during OS drag-and-drop): the notch catches the mouse only while the
 // cursor is over it, and the rim glow gets the cursor position while it is near.
-const GLOW_RANGE = 220;
+const GLOW_RANGE = 360; // must cover the renderer's RIM_RANGE below the notch
 let cursorNear = false;
 let lastCursor = '';
 

@@ -784,7 +784,7 @@ document.addEventListener('drop', async (e) => {
 // A line traced along the notch outline (ears included). It is lit around the
 // cursor and gets brighter the closer the cursor is to the notch.
 const EAR = 12;
-const RIM_RANGE = 180;
+const RIM_RANGE = 300; // px from the notch where the glow starts
 const rim = {
   svg: $('#rim'),
   line: $('#rim-line'),
@@ -827,7 +827,8 @@ function rimFrame() {
     smooth = smooth ? { x: smooth.x + (cursor.x - smooth.x) * 0.35, y: smooth.y + (cursor.y - smooth.y) * 0.35 } : { ...cursor };
   }
   const shape = notchShape();
-  const want = on ? Math.pow(Math.max(0, 1 - edgeDistance(smooth, shape) / RIM_RANGE), 1.6) : 0;
+  // gentle falloff so the line is already clearly visible at mid distance
+  const want = on ? Math.pow(Math.max(0, 1 - edgeDistance(smooth, shape) / RIM_RANGE), 1.1) : 0;
   rimA += (want - rimA) * 0.18;
   if (!on && rimA < 0.01) {
     rimA = 0;
